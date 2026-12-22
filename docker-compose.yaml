@@ -8,6 +8,10 @@ services:
     depends_on:
       - ffc-pay-demographics-postgres
       - ffc-pay-demographics-azurite
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       APPINSIGHTS_CLOUDROLE: ffc-pay-demographics-local
       AZURE_STORAGE_USE_CONNECTION_STRING: "true"
@@ -47,6 +51,8 @@ services:
 
   ffc-pay-demographics-postgres:
     image: postgres:11.4-alpine
+    security_opt:
+      - no-new-privileges:true
     environment:
       POSTGRES_DB: ffc_pay_demographics
       POSTGRES_PASSWORD: ppp
@@ -54,5 +60,7 @@ services:
   ffc-pay-demographics-azurite:
     image: mcr.microsoft.com/azure-storage/azurite:3.35.0
     command: "azurite-blob --skipApiVersionCheck --blobHost 0.0.0.0"
+    security_opt:
+      - no-new-privileges:true
     labels:
       com.docker.compose.pay.role: ffc-pay-batch-azurite
